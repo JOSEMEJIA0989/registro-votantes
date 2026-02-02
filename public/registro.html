@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Persona</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Registro de Persona</h1>
+  </header>
+
+  <form id="registroForm">
+    <label>Tipo de Documento:</label>
+    <input type="text" name="tipo_documento" required>
+
+    <label>Número de Documento:</label>
+    <input type="text" name="numero_documento" required>
+
+    <label>Nombre:</label>
+    <input type="text" name="nombre" required>
+
+    <label>Fecha de Nacimiento:</label>
+    <input type="date" name="fecha_nacimiento" required>
+
+    <label>Celular:</label>
+    <input type="text" name="celular">
+
+    <label>Correo:</label>
+    <input type="email" name="correo">
+
+    <label>Puesto de Votación:</label>
+    <select name="puesto_votacion" required>
+      <option value="">Seleccione...</option>
+      <option value="I.E. COLEGIO MARCO FIDEL SUAREZ">I.E. COLEGIO MARCO FIDEL SUAREZ</option>
+      <option value="CTRO DE INTEG. CIU. ALTOS DE SAN ANTONIO">CTRO DE INTEG. CIU. ALTOS DE SAN ANTONIO</option>
+      <option value="LA MILAGROSA">LA MILAGROSA</option>
+      <option value="COL FCO DE PAULA STANDER SD ALF. LOPEZ">COL FCO DE PAULA STANDER SD ALF. LOPEZ</option>
+      <option value="POLIDEPORT. MULTIFUNCIONAL LA ALEJANDRA">POLIDEPORT. MULTIFUNCIONAL LA ALEJANDRA</option>
+      <option value="PAN DE AZUCAR">PAN DE AZUCAR</option>
+      <option value="ASTILLEROS">ASTILLEROS</option>
+      <option value="CAMPO ALICIA">CAMPO ALICIA</option>
+      <option value="ENCERRADEROS">ENCERRADEROS</option>
+      <option value="SAN MIGUEL">SAN MIGUEL</option>
+      <option value="SANTA ROSA">SANTA ROSA</option>
+      <option value="CAMILANDIA">CAMILANDIA</option>
+    </select>
+
+    <button type="submit">Guardar</button>
+  </form>
+
+  <button onclick="window.location.href='registros.html'">Ver Registros</button>
+
+  <script>
+    document.getElementById('registroForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = Object.fromEntries(new FormData(e.target));
+      const res = await fetch('/registro', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert("Registro guardado correctamente");
+        e.target.reset();
+      } else {
+        alert("Error: " + data.error);
+      }
+    });
+  </script>
+</body>
+</html>

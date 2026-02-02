@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Ingreso al Sistema</h1>
+  </header>
+
+  <form id="loginForm">
+    <label>Usuario:</label>
+    <input type="text" name="usuario" required>
+    <label>Clave:</label>
+    <input type="password" name="clave" required>
+    <button type="submit">Ingresar</button>
+  </form>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const usuario = e.target.usuario.value;
+      const clave = e.target.clave.value;
+      const res = await fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ usuario, clave })
+      });
+      const data = await res.json();
+      if (data.success) {
+        window.location.href = "registro.html";
+      } else {
+        alert("Usuario o clave incorrectos");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+:root {
+  --verde-oscuro: #1b5e20;
+  --verde-medio: #388e3c;
+  --verde-claro: #66bb6a;
+  --verde-suave: #c8e6c9;
+  --blanco: #ffffff;
+  --gris: #f5f5f5;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--gris);
+  margin: 0;
+  padding: 0;
+  color: var(--verde-oscuro);
+}
+
+header {
+  background-color: var(--verde-oscuro);
+  color: var(--blanco);
+  padding: 15px;
+  text-align: center;
+}
+
+h1, h2 {
+  color: var(--verde-medio);
+}
+
+form, table {
+  background-color: var(--blanco);
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  width: 80%;
+}
+
+input, select, button {
+  padding: 10px;
+  margin: 5px 0;
+  border: 1px solid var(--verde-claro);
+  border-radius: 5px;
+  width: 100%;
+}
+
+button {
+  background-color: var(--verde-medio);
+  color: var(--blanco);
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: var(--verde-oscuro);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+table th {
+  background-color: var(--verde-medio);
+  color: var(--blanco);
+  padding: 10px;
+}
+
+table td {
+  border: 1px solid var(--verde-suave);
+  padding: 10px;
+  text-align: center;
+}
+
+.actions button {
+  margin: 0 5px;
+  width: auto;
+}
